@@ -8,17 +8,17 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-wsssss = ["_bin/gyre_driver/*.in"]
+wsssss = ["bin/gyre_driver/*.in"]
 
 [project]
 name = "wsssss"
-version = "0.7.8"
+version = "0.8.0"
 authors = [
   { name="Walter van Rossem", email="walter_v_rossem@hotmail.com" },
 ]
 description = "Walter's set of scripts for studying simulated stars."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 dependencies = [
     "numpy",
     "scipy",
@@ -39,25 +39,34 @@ classifiers = [
 license = "MIT"
 license-files = ["LICENSE"]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
+    "pytest-env",
+    "pre-commit",
+    "black",
+]
+
+test = [
     "pytest-env",
 ]
 
 [tool.pytest_env]
 
-MESA_DIR = {value = "{MESA_DIR}", transform = true, skip_if_set = true}
-MESASDK_ROOT = {value = "{MESASDK_ROOT}", transform = true, skip_if_set = true}
-GYRE_DIR = {value = "{GYRE_DIR}", transform = true, skip_if_set = true}
+MESA_DIR = {value = "{PWD}/tests/data/dummy_software/MESA-24.08.1", transform = true, skip_if_set = true}
+MESASDK_ROOT = {value = "dummy_MESASDK_ROOT", transform = true, skip_if_set = true}
+GYRE_DIR = {value = "{PWD}/tests/data/dummy_software/gyre-9.1.1", transform = true, skip_if_set = true}
 PATH = {value = "{MESASDK_ROOT}/bin:{PATH}", transform = true}
 PGPLOT_DIR = {value = "{MESASDK_ROOT}/lib/pgplot", transform = true}
 VALGRIND_LIB = {value = "{MESASDK_ROOT}/lib/valgrind", transform = true}
-MESASDK_VERSION = {value = "{MESASDK_VERSION}", transform = true}
+MESASDK_VERSION = {value = "dummyx86_64-linux-24.7.1", transform = true}
+
+[tool.black]
+line-length = 120
 
 [project.scripts]
-gyre-driver = "wsssss._bin.gyre_driver:gyre_driver.run"
-mesa-go = "wsssss._bin:mesa_go.run"
-check-grid = "wsssss._bin:check_grid.run"
+gyre-driver = "wsssss.bin.gyre_driver:gyre_driver.run"
+mesa-go = "wsssss.bin:mesa_go.run"
+check-grid = "wsssss.bin:check_grid.run"
 
 [project.urls]
 Homepage = "https://github.com/waltervrossem/wsssss"
